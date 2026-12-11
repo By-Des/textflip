@@ -78,6 +78,11 @@ h2{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 6px}
     <h2 id="dlTitle"></h2>
     <p class="sub" id="dlSub"></p>
     <div class="links" id="links"></div>
+    <div class="cmd" id="cmdBox" hidden>
+      <b>أمر Terminal</b>
+      <p>بعد ما تحط TextFlip في Applications، افتح Terminal والصق الأمر ده ودوس Enter. الخطوة دي مرة واحدة بس.</p>
+      <div class="code"><code id="cmd"></code><button type="button" id="copy">نسخ</button></div>
+    </div>
     <p class="note" id="note"></p>
   </section>
 </main>
@@ -94,6 +99,11 @@ h2{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 6px}
 .btn .ic svg{width:24px;height:24px}
 .btn b{display:block;font-size:19px}
 .btn small{display:block;font-size:14px;opacity:.8}
+.cmd{margin-top:18px;border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.cmd b{font-size:18px}.cmd p{margin:4px 0 12px;color:var(--mut);font-size:15px}
+.code{display:flex;align-items:center;gap:10px;background:#10241e;border-radius:12px;padding:10px 10px 10px 14px;direction:ltr}
+.code code{flex:1;color:#d6f5ea;font:13px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.code button{flex:none;background:var(--g);color:#fff;border:0;border-radius:9px;padding:10px 16px;min-height:44px;font:600 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .note{color:var(--mut);font-size:15px;margin-top:18px;background:var(--card);border-radius:12px;padding:12px 16px}
 footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--mut);font-size:14px}
 footer .wrap{display:flex;align-items:center;gap:8px}
@@ -109,7 +119,8 @@ const DL = {
     sub: 'نزّل البرنامج، وبعدين افتح دليل الاستخدام واتبع الخطوات بالترتيب.',
     app: 'https://drive.google.com/file/d/1trc7KXgEsFgY3NpJ15xUaXkfMAuCoQs3/view?usp=sharing',
     guide: 'https://drive.google.com/file/d/1lVv_JyF3yBFPrrDUmHpYDeyyX6BNcENy/view?usp=sharing',
-    note: 'البرنامج شغال على أجهزة الماك بمعالج M1 أو أحدث. في أول مرة لازم تنفّذ أمر صغير في Terminal، وهو مكتوب في الدليل.'
+    note: 'البرنامج شغال على أجهزة الماك بمعالج M1 أو أحدث.',
+    cmd: 'xattr -cr /Applications/TextFlip.app && codesign --force --deep --sign - /Applications/TextFlip.app'
   },
   windows: {
     title: 'TextFlip للويندوز',
@@ -131,10 +142,18 @@ function show() {
   document.getElementById('dlTitle').textContent = d.title;
   document.getElementById('dlSub').textContent = d.sub;
   document.getElementById('note').textContent = d.note;
+  document.getElementById('cmdBox').hidden = !d.cmd;
+  document.getElementById('cmd').textContent = d.cmd || '';
   document.getElementById('links').innerHTML =
     '<a class="btn main" href="' + d.app + '" target="_blank" rel="noopener"><span class="ic">' + icDown + '</span><span><b>تحميل البرنامج</b><small>من Google Drive</small></span></a>' +
     '<a class="btn alt" href="' + d.guide + '" target="_blank" rel="noopener"><span class="ic">' + icDoc + '</span><span><b>طريقة الاستخدام</b><small>دليل PDF خطوة بخطوة</small></span></a>';
 }
+document.getElementById('copy').addEventListener('click', async (e) => {
+  const b = e.currentTarget, t = document.getElementById('cmd').textContent;
+  try { await navigator.clipboard.writeText(t); b.textContent = 'اتنسخ ✓'; }
+  catch (err) { getSelection().selectAllChildren(document.getElementById('cmd')); b.textContent = 'اضغط ⌘C'; }
+  setTimeout(() => { b.textContent = 'نسخ'; }, 2000);
+});
 addEventListener('hashchange', show);
 show();
 }
