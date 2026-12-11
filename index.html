@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextFlip</title>
+<meta name="claude:search" content="صفحة تحميل برنامج TextFlip اللي بيصلّح الكلام المكتوب والكيبورد على اللغة الغلط. الزائر يختار ماك أو ويندوز، وبعدين يلاقي زرار تحميل البرنامج وزرار دليل الاستخدام. تصميم أخضر بسيط بالعربي مع مثال للتحويل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#1f876c;--gd:#145c49;--bg:light-dark(#ffffff,#0f1a17);--ink:light-dark(#14231f,#e9f2ef);--mut:light-dark(#5a6b66,#9fb3ad);--card:light-dark(#f2f8f6,#16261f);--line:light-dark(#d6e8e1,#24392f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--g);color:#fff;padding:28px 0 0;overflow:hidden}
+.top{display:flex;align-items:center;gap:12px}
+.tile{width:46px;height:46px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--g)}
+.tile .mark{width:30px;height:30px}
+.brand{font:800 24px/1 Inter,sans-serif;direction:ltr}
+.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.15;margin:34px 0 10px;font-weight:700;max-width:16ch}
+.hero p{margin:0;font-size:18px;opacity:.92;max-width:44ch}
+.demo{margin:30px 0 0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-bottom:0;border-radius:18px 18px 0 0;padding:22px 22px 28px;display:grid;gap:14px}
+.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.box{background:#fff;color:var(--ink);border-radius:12px;padding:12px 16px;font-size:20px;flex:1 1 220px;min-height:54px;display:flex;align-items:center}
+.box.bad{font-family:Inter,sans-serif;font-weight:700;color:#8a9893;direction:ltr;justify-content:flex-end}
+.box.good{font-weight:700;color:var(--g)}
+.keys{display:flex;gap:6px;direction:ltr;flex:none}
+kbd{font:700 15px/1 Inter,sans-serif;background:#fff;color:var(--gd);border-radius:8px;padding:10px 12px;border-bottom:3px solid #b9d9cf}
+body.dl .hero{padding-bottom:28px}body.dl #headline,body.dl #intro,body.dl #demo{display:none}
+.box.good span{animation:flip .6s ease both;animation-delay:.9s}
+@keyframes flip{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="top"><div class="tile"><svg class="mark" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="778.5 336.0 299 299"> <path d="M974.4,362.17c.08-.71-55.11.03-55.03-.69-2.69-.03-5.63-.05-8.83-.05-7.12,0-12.84.1-17.17.31-4.33.21-7.71.7-10.16,1.47-2.44.77-4.22,1.88-5.34,3.35-1.12,1.47-2.09,3.39-2.93,5.76l-83.54,240.37c-1.68,4.89-2.72,8.79-3.14,11.73-.42,2.93.07,5.2,1.47,6.8,1.39,1.61,3.91,2.62,7.54,3.04,3.63.42,8.65.63,15.08.63,6,0,10.85-.14,14.55-.42,3.7-.28,6.56-.8,8.58-1.57,2.02-.77,3.49-1.81,4.4-3.14.91-1.33,1.64-2.96,2.2-4.92l17.17-52.97,15.38-52.03,32.6-97.97c7.29-19.4,64.82-39.96,67.17-59.69Z"/> <path d="M1029.29,624.42c-.42-2.93-1.47-6.84-3.14-11.73l-41.49-119.37c-16.83.01-33.66.06-50.49.21l8.75,26.31,15.38,52.03,17.17,52.97c.56,1.96,1.29,3.6,2.2,4.92.91,1.33,2.37,2.37,4.4,3.14,2.03.77,4.89,1.29,8.58,1.57,3.7.28,8.55.42,14.55.42,6.42,0,11.45-.21,15.08-.63,3.63-.42,6.14-1.43,7.54-3.04,1.4-1.6,1.88-3.87,1.47-6.8Z"/> <path d="M978.48,420.03h88.99v-83.58l-10.32,14.75c-4.26,5.25-9.02,8.11-14.26,8.6-14.26,1.47-34.58,2.21-60.96,2.21-22.46,0-39.01,3.85-49.66,11.55-12.95,9.18-19.42,24.67-19.42,46.46,0,16.06,6.39,31.3,19.17,45.72-5.18,0-70.18.42-75.02,1.22.05,19.28.19,38.56.4,57.83.37-.02.72-.06,1.1-.06h175.29c22.45,0,33.68-9.1,33.68-27.29v-31.71h-61.95c-11.47,0-21.06-7.04-28.76-21.14-3.61-6.72-5.41-12.37-5.41-16.96,0-5.08,2.37-7.62,7.13-7.62Z"/> </svg></div><div class="brand">TextFlip</div></div>
+    <h1 id="headline">أهلاً بيك في الحل السحري للمشكلة اللي بتواجهنا كلنا</h1>
+    <p id="intro">كتبت جملة كاملة، وبعد ما خلصتها اكتشفت إنك مختار اللغة الغلط؟ كل اللي عليك إنك تحددها وتدوس اختصار واحد، تتحوّل للغة الصح في ثانية. عربي لإنجليزي والعكس، وفي أي برنامج تقريباً، ويندوز وماك.</p>
+    <div class="demo" id="demo" aria-label="مثال">
+      <div class="line"><div class="box bad">hgsghl ugd;l</div><div class="keys"><kbd>Your shortcut</kbd></div></div>
+      <div class="line"><div class="box good"><span>السلام عليكم</span></div></div>
+    </div>
+  </div>
+</header>
+
+<style>
+main{padding:40px 20px 56px}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 22px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.os{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px;min-height:150px;transition:border-color .15s,transform .15s}
+.os:hover,.os:focus-visible{border-color:var(--g);transform:translateY(-2px);outline:none}
+.os svg{width:40px;height:40px;color:var(--g)}
+.os b{font-size:22px;margin-top:auto}
+.os small{color:var(--mut);font-size:14px}
+@media (max-width:520px){.pick{grid-template-columns:minmax(0,1fr)}.os{min-height:0;flex-direction:row;align-items:center;gap:14px}.os b{margin:0}.os small{margin-inline-start:auto}}
+</style>
+<main class="wrap">
+  <section id="home">
+    <h2>جهازك إيه؟</h2>
+    <p class="sub">اختار نوع الكمبيوتر اللي هتنزّل عليه البرنامج.</p>
+    <div class="pick">
+      <a class="os" href="#mac"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.3zM13.9 5.3c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><b>ماك</b><small>MacBook / iMac بمعالج M1 أو أحدث</small></a>
+      <a class="os" href="#windows"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.4 4.5v7H3zM11.4 4.3 21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.3z"/></svg><b>ويندوز</b><small>Windows 10 و 11</small></a>
+    </div>
+  </section>
+
+  <section id="dl" hidden>
+    <a class="back" href="#">→ رجوع</a>
+    <h2 id="dlTitle"></h2>
+    <p class="sub" id="dlSub"></p>
+    <div class="links" id="links"></div>
+    <p class="note" id="note"></p>
+  </section>
+</main>
+
+<style>
+.back{display:inline-block;margin-bottom:14px;color:var(--g);text-decoration:none;font-weight:600;padding:8px 0}
+.links{display:grid;gap:12px}
+.btn{display:flex;align-items:center;gap:16px;text-decoration:none;border-radius:16px;padding:18px 20px;min-height:76px;border:2px solid var(--g)}
+.btn.main{background:var(--g);color:#fff}
+.btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn:hover,.btn:focus-visible{filter:brightness(1.07);outline:2px solid var(--g);outline-offset:2px}
+.btn .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.18)}
+.btn.alt .ic{background:var(--bg);color:var(--g)}
+.btn .ic svg{width:24px;height:24px}
+.btn b{display:block;font-size:19px}
+.btn small{display:block;font-size:14px;opacity:.8}
+.note{color:var(--mut);font-size:15px;margin-top:18px;background:var(--card);border-radius:12px;padding:12px 16px}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;align-items:center;gap:8px}
+footer .mark{width:18px;height:18px;color:var(--g)}
+</style>
+<footer><div class="wrap"><svg class="mark" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="778.5 336.0 299 299"> <path d="M974.4,362.17c.08-.71-55.11.03-55.03-.69-2.69-.03-5.63-.05-8.83-.05-7.12,0-12.84.1-17.17.31-4.33.21-7.71.7-10.16,1.47-2.44.77-4.22,1.88-5.34,3.35-1.12,1.47-2.09,3.39-2.93,5.76l-83.54,240.37c-1.68,4.89-2.72,8.79-3.14,11.73-.42,2.93.07,5.2,1.47,6.8,1.39,1.61,3.91,2.62,7.54,3.04,3.63.42,8.65.63,15.08.63,6,0,10.85-.14,14.55-.42,3.7-.28,6.56-.8,8.58-1.57,2.02-.77,3.49-1.81,4.4-3.14.91-1.33,1.64-2.96,2.2-4.92l17.17-52.97,15.38-52.03,32.6-97.97c7.29-19.4,64.82-39.96,67.17-59.69Z"/> <path d="M1029.29,624.42c-.42-2.93-1.47-6.84-3.14-11.73l-41.49-119.37c-16.83.01-33.66.06-50.49.21l8.75,26.31,15.38,52.03,17.17,52.97c.56,1.96,1.29,3.6,2.2,4.92.91,1.33,2.37,2.37,4.4,3.14,2.03.77,4.89,1.29,8.58,1.57,3.7.28,8.55.42,14.55.42,6.42,0,11.45-.21,15.08-.63,3.63-.42,6.14-1.43,7.54-3.04,1.4-1.6,1.88-3.87,1.47-6.8Z"/> <path d="M978.48,420.03h88.99v-83.58l-10.32,14.75c-4.26,5.25-9.02,8.11-14.26,8.6-14.26,1.47-34.58,2.21-60.96,2.21-22.46,0-39.01,3.85-49.66,11.55-12.95,9.18-19.42,24.67-19.42,46.46,0,16.06,6.39,31.3,19.17,45.72-5.18,0-70.18.42-75.02,1.22.05,19.28.19,38.56.4,57.83.37-.02.72-.06,1.1-.06h175.29c22.45,0,33.68-9.1,33.68-27.29v-31.71h-61.95c-11.47,0-21.06-7.04-28.76-21.14-3.61-6.72-5.41-12.37-5.41-16.96,0-5.08,2.37-7.62,7.13-7.62Z"/> </svg><span class="ltr">TextFlip</span></div></footer>
+
+<script>
+{
+const DL = {
+  mac: {
+    title: 'TextFlip للماك',
+    sub: 'نزّل البرنامج، وبعدين افتح دليل الاستخدام واتبع الخطوات بالترتيب.',
+    app: 'https://drive.google.com/file/d/1trc7KXgEsFgY3NpJ15xUaXkfMAuCoQs3/view?usp=sharing',
+    guide: 'https://drive.google.com/file/d/1lVv_JyF3yBFPrrDUmHpYDeyyX6BNcENy/view?usp=sharing',
+    note: 'البرنامج شغال على أجهزة الماك بمعالج M1 أو أحدث. في أول مرة لازم تنفّذ أمر صغير في Terminal، وهو مكتوب في الدليل.'
+  },
+  windows: {
+    title: 'TextFlip للويندوز',
+    sub: 'نزّل البرنامج، وبعدين افتح دليل الاستخدام واتبع الخطوات بالترتيب.',
+    app: 'https://drive.google.com/file/d/1QaASl2fQi-yMJB0Wo2FWhgAVj2ee__EE/view?usp=sharing',
+    guide: 'https://drive.google.com/file/d/1H6YtX_9EmeZPx3TmeKEvB_XFfQojcZVs/view?usp=sharing',
+    note: 'لو ظهرت رسالة Windows protected your PC الزرقا، دوس More info وبعدين Run anyway.'
+  }
+};
+const icDown = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
+const icDoc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>';
+const home = document.getElementById('home'), dl = document.getElementById('dl');
+function show() {
+  const d = DL[location.hash.slice(1)];
+  home.hidden = !!d; dl.hidden = !d;
+  document.body.classList.toggle('dl', !!d);
+  scrollTo(0, 0);
+  if (!d) return;
+  document.getElementById('dlTitle').textContent = d.title;
+  document.getElementById('dlSub').textContent = d.sub;
+  document.getElementById('note').textContent = d.note;
+  document.getElementById('links').innerHTML =
+    '<a class="btn main" href="' + d.app + '" target="_blank" rel="noopener"><span class="ic">' + icDown + '</span><span><b>تحميل البرنامج</b><small>من Google Drive</small></span></a>' +
+    '<a class="btn alt" href="' + d.guide + '" target="_blank" rel="noopener"><span class="ic">' + icDoc + '</span><span><b>طريقة الاستخدام</b><small>دليل PDF خطوة بخطوة</small></span></a>';
+}
+addEventListener('hashchange', show);
+show();
+}
+</script>
+</body>
+</html>
