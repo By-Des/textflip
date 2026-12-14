@@ -17,6 +17,7 @@ a{color:inherit}
 .ltr{direction:ltr;unicode-bidi:isolate}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script data-goatcounter="https://by-des.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -132,6 +133,9 @@ const DL = {
 };
 const icDown = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
 const icDoc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>';
+function track(name) {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {}
+}
 const home = document.getElementById('home'), dl = document.getElementById('dl');
 function show() {
   const d = DL[location.hash.slice(1)];
@@ -139,20 +143,26 @@ function show() {
   document.body.classList.toggle('dl', !!d);
   scrollTo(0, 0);
   if (!d) return;
+  track('open-' + location.hash.slice(1));
   document.getElementById('dlTitle').textContent = d.title;
   document.getElementById('dlSub').textContent = d.sub;
   document.getElementById('note').textContent = d.note;
   document.getElementById('cmdBox').hidden = !d.cmd;
   document.getElementById('cmd').textContent = d.cmd || '';
   document.getElementById('links').innerHTML =
-    '<a class="btn main" href="' + d.app + '" target="_blank" rel="noopener"><span class="ic">' + icDown + '</span><span><b>تحميل البرنامج</b><small>من Google Drive</small></span></a>' +
-    '<a class="btn alt" href="' + d.guide + '" target="_blank" rel="noopener"><span class="ic">' + icDoc + '</span><span><b>طريقة الاستخدام</b><small>دليل PDF خطوة بخطوة</small></span></a>';
+    '<a class="btn main" data-ev="download" href="' + d.app + '" target="_blank" rel="noopener"><span class="ic">' + icDown + '</span><span><b>تحميل البرنامج</b><small>من Google Drive</small></span></a>' +
+    '<a class="btn alt" data-ev="guide" href="' + d.guide + '" target="_blank" rel="noopener"><span class="ic">' + icDoc + '</span><span><b>طريقة الاستخدام</b><small>دليل PDF خطوة بخطوة</small></span></a>';
 }
 document.getElementById('copy').addEventListener('click', async (e) => {
   const b = e.currentTarget, t = document.getElementById('cmd').textContent;
+  track('copy-terminal-command');
   try { await navigator.clipboard.writeText(t); b.textContent = 'اتنسخ ✓'; }
   catch (err) { getSelection().selectAllChildren(document.getElementById('cmd')); b.textContent = 'اضغط ⌘C'; }
   setTimeout(() => { b.textContent = 'نسخ'; }, 2000);
+});
+document.getElementById('links').addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-ev]');
+  if (a) track(a.dataset.ev + '-' + location.hash.slice(1));
 });
 addEventListener('hashchange', show);
 show();
